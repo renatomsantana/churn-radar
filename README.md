@@ -22,3 +22,9 @@ python -m pytest
 ```
 
 `python -m src.dados` baixa o CSV para `data/raw/` e mostra o total de clientes e a taxa de churn.
+
+## Cadernos
+
+- `notebooks/01_exploracao.ipynb`: quem cancela. Contrato mês a mês, poucos meses de casa, fibra ótica,
+  boleto eletrônico e falta de suporte técnico concentram o churn; o efeito do contrato se mantém
+  dentro de cada faixa de tempo de casa.
