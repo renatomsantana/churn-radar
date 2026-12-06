@@ -43,3 +43,40 @@ A diferença entre os dois fica dentro do desvio padrão da validação cruzada.
 um pouco maior no teste, mas a regressão logística chega perto e é mais fácil de explicar. A escolha
 do limiar de decisão fica para a etapa de métricas de negócio, que pesa o custo de reter um cliente
 contra o custo de perdê-lo.
+
+## Métricas de negócio
+
+`python -m src.negocio` simula uma campanha de retenção: quem passa do limiar recebe uma oferta. As
+premissas são hipóteses de exemplo, porque a base não traz custos nem resultado de campanhas:
+
+- abordar um cliente custa US$ 5 mais 20% de desconto na mensalidade por 3 meses;
+- 30% dos clientes que iam cancelar ficam depois da oferta;
+- cada cliente retido preserva 12 meses de mensalidade.
+
+O limiar é escolhido no treino, com probabilidades fora da dobra (validação cruzada de 5 dobras), e
+só então aplicado ao teste (1.409 clientes, 374 cancelaram). Valores em dólar, como na base:
+
+| Estratégia | Abordados | Churns abordados | Lucro no teste |
+|---|---|---|---|
+| Ninguém | 0 | 0 | US$ 0 |
+| Todos | 1.409 | 374 | US$ 36.748 |
+| Logística, limiar 0,50 | 318 | 209 | US$ 42.454 |
+| Logística, limiar 0,17 (escolhido) | 747 | 336 | US$ 52.576 |
+| Boosting, limiar 0,50 | 294 | 197 | US$ 39.356 |
+| Boosting, limiar 0,21 (escolhido) | 650 | 316 | US$ 52.371 |
+
+Com essas premissas, perder um cliente custa bem mais que abordar um que ficaria, então o limiar
+ótimo fica muito abaixo de 0,5. Os dois modelos empatam em lucro; a logística segue como escolha
+pela simplicidade.
+
+O resultado depende muito da taxa de sucesso da oferta, que é o número mais incerto:
+
+| Sucesso da oferta | Limiar escolhido | Lucro no teste (logística) | Abordar todos |
+|---|---|---|---|
+| 10% | 0,56 | US$ 2.994 | US$ -28.568 |
+| 20% | 0,28 | US$ 24.948 | US$ 4.090 |
+| 30% | 0,17 | US$ 52.576 | US$ 36.748 |
+| 50% | 0,13 | US$ 112.693 | US$ 102.064 |
+
+Quanto pior a oferta funciona, mais seletiva a campanha precisa ser, e é aí que o modelo vale mais:
+com 10% de sucesso, abordar todo mundo dá prejuízo e o modelo ainda tira lucro.
