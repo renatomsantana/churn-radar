@@ -1,7 +1,7 @@
-# churn-clientes
+# churn-radar
 
 Previsão de cancelamento (churn) de clientes de uma operadora de telecom, com foco em
-métricas de negócio e não só em acurácia. Projeto em andamento.
+métricas de negócio e não só em acurácia: o limiar de decisão sai do lucro de uma campanha de retenção.
 
 ## Dados
 
