@@ -32,11 +32,12 @@ def ler_clientes(caminho: Path = CAMINHO_PADRAO) -> pd.DataFrame:
 def limpar(df: pd.DataFrame) -> pd.DataFrame:
     """Indexa por cliente e converte Sim/Não e valores para tipos numéricos.
 
+    Churn é opcional, para limpar também clientes novos que ainda não têm resposta.
     TotalCharges vem em branco para quem está no primeiro mês (tenure 0):
     ainda não houve cobrança, então vira 0.
     """
     out = df.set_index("customerID")
-    for coluna in COLUNAS_SIM_NAO:
+    for coluna in [c for c in COLUNAS_SIM_NAO if c != "Churn" or c in out.columns]:
         valores = out[coluna].map({"Yes": True, "No": False})
         if valores.isna().any():
             raise ValueError(f"{coluna} tem valor fora de Yes/No")

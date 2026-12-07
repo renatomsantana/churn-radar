@@ -39,3 +39,14 @@ def test_total_em_branco_com_tempo_de_casa_e_erro():
 def test_valor_inesperado_em_coluna_sim_nao_e_erro():
     with pytest.raises(ValueError, match="Churn"):
         limpar(base(Churn=["No", "Talvez", "No"]))
+
+
+def test_limpar_aceita_base_sem_churn():
+    resultado = limpar(base().drop(columns="Churn"))
+    assert "Churn" not in resultado.columns
+    assert resultado["Partner"].tolist() == [True, False, False]
+
+
+def test_sem_outra_coluna_sim_nao_e_erro():
+    with pytest.raises(KeyError):
+        limpar(base().drop(columns="Partner"))
