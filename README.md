@@ -80,3 +80,26 @@ O resultado depende muito da taxa de sucesso da oferta, que é o número mais in
 
 Quanto pior a oferta funciona, mais seletiva a campanha precisa ser, e é aí que o modelo vale mais:
 com 10% de sucesso, abordar todo mundo dá prejuízo e o modelo ainda tira lucro.
+
+## Usar o modelo
+
+`python -m src.prever treinar` treina a regressão logística com os 7.043 clientes e salva o modelo em
+`models/` (fora do Git), junto com o limiar de lucro calculado com probabilidades fora da dobra na
+base inteira. Com as premissas acima, o limiar sai 0,16.
+
+`python -m src.prever pontuar arquivo.csv` lê um CSV com as mesmas colunas da base (Churn é opcional)
+e devolve a probabilidade de cancelamento e se o cliente entra na campanha. Use `--saida` para gravar
+o resultado. Com os quatro clientes fictícios de `exemplos/clientes_novos.csv`:
+
+```
+python -m src.prever pontuar exemplos/clientes_novos.csv
+            probabilidade  abordar
+customerID
+novo-1              0.780     True
+novo-2              0.027    False
+novo-3              0.759     True
+novo-4              0.002    False
+```
+
+Os dois abordados têm contrato mês a mês, fibra ótica e poucos meses de casa; os outros dois têm
+contrato anual ou de dois anos.
