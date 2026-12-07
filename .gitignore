@@ -6,3 +6,4 @@ data/raw/
 data/processed/
 *.pkl
 .DS_Store
+models/
